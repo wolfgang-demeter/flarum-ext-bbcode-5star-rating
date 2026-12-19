@@ -1,69 +1,52 @@
 import app from 'flarum/forum/app';
 import Modal from 'flarum/common/components/Modal';
 import Button from 'flarum/common/components/Button';
+import Icon from 'flarum/common/components/Icon';
+
+/**
+ * Ratings from 0 to 10, i.e. 0 to 5 stars in half-star increments.
+ */
+const RATINGS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+
+/**
+ * Icon classes for the five stars of a rating, must match the XSL template in extend.php.
+ */
+export function starIcons(rating) {
+  return [1, 2, 3, 4, 5].map((star) => {
+    if (rating >= star * 2) return 'fas fa-star';
+    if (rating === star * 2 - 1) return 'fas fa-star-half-stroke';
+    return 'far fa-star';
+  });
+}
 
 export default class FiveStarRatingModal extends Modal {
-  view() {
+  className() {
+    return 'bbcode-fivestar-rating-modal';
+  }
+
+  title() {
+    return app.translator.trans('flarum-ext-bbcode-5star-rating.forum.modal.headline');
+  }
+
+  content() {
     return (
-      <div className={`Modal modal-dialog bbcode-fivestar-rating-modal`}>
-        <div className="Modal-content">
-          <div className="Modal-header">
-            <h3 className="App-titleControl App-titleControl--text">{app.translator.trans('flarum-ext-bbcode-5star-rating.forum.modal.headline')}</h3>
-          </div>
-
-          <div className="Modal-body">
-            <div class="bbcode-fivestar-rating-buttons">
-              <Button onclick={this.onSelect.bind(this, { fiveStarRating: 0 })} className="Button hasIcon">
-                <span class="icons"><i class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i></span>
-                <span class="text">{app.translator.trans('flarum-ext-bbcode-5star-rating.forum.modal.stars_0')}</span>
-              </Button>
-              <Button onclick={this.onSelect.bind(this, { fiveStarRating: 1 })} className="Button hasIcon">
-                <span class="icons"><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i></span>
-                <span class="text">{app.translator.trans('flarum-ext-bbcode-5star-rating.forum.modal.stars_1')}</span>
-              </Button>
-              <Button onclick={this.onSelect.bind(this, { fiveStarRating: 2 })} className="Button hasIcon">
-                <span class="icons"><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i></span>
-                <span class="text">{app.translator.trans('flarum-ext-bbcode-5star-rating.forum.modal.stars_2')}</span>
-              </Button>
-              <Button onclick={this.onSelect.bind(this, { fiveStarRating: 3 })} className="Button hasIcon">
-                <span class="icons"><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i></span>
-                <span class="text">{app.translator.trans('flarum-ext-bbcode-5star-rating.forum.modal.stars_3')}</span>
-              </Button>
-              <Button onclick={this.onSelect.bind(this, { fiveStarRating: 4 })} className="Button hasIcon">
-                <span class="icons"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i></span>
-                <span class="text">{app.translator.trans('flarum-ext-bbcode-5star-rating.forum.modal.stars_4')}</span>
-              </Button>
-              <Button onclick={this.onSelect.bind(this, { fiveStarRating: 5 })} className="Button hasIcon">
-                <span class="icons"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i><i class="far fa-star"></i></span>
-                <span class="text">{app.translator.trans('flarum-ext-bbcode-5star-rating.forum.modal.stars_5')}</span>
-              </Button>
-              <Button onclick={this.onSelect.bind(this, { fiveStarRating: 6 })} className="Button hasIcon">
-                <span class="icons"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i></span>
-                <span class="text">{app.translator.trans('flarum-ext-bbcode-5star-rating.forum.modal.stars_6')}</span>
-              </Button>
-              <Button onclick={this.onSelect.bind(this, { fiveStarRating: 7 })} className="Button hasIcon">
-                <span class="icons"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i></span>
-                <span class="text">{app.translator.trans('flarum-ext-bbcode-5star-rating.forum.modal.stars_7')}</span>
-              </Button>
-              <Button onclick={this.onSelect.bind(this, { fiveStarRating: 8 })} className="Button hasIcon">
-                <span class="icons"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i></span>
-                <span class="text">{app.translator.trans('flarum-ext-bbcode-5star-rating.forum.modal.stars_8')}</span>
-              </Button>
-              <Button onclick={this.onSelect.bind(this, { fiveStarRating: 9 })} className="Button hasIcon">
-                <span class="icons"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></span>
-                <span class="text">{app.translator.trans('flarum-ext-bbcode-5star-rating.forum.modal.stars_9')}</span>
-              </Button>
-              <Button onclick={this.onSelect.bind(this, { fiveStarRating: 10 })} className="Button hasIcon">
-                <span class="icons"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
-                <span class="text">{app.translator.trans('flarum-ext-bbcode-5star-rating.forum.modal.stars_10')}</span>
-              </Button>
-            </div>
-
-            <Button onclick={this.hide.bind(this)} className="Button">
-              {app.translator.trans('flarum-ext-bbcode-5star-rating.forum.modal.cancel')}
+      <div className="Modal-body">
+        <div className="bbcode-fivestar-rating-buttons">
+          {RATINGS.map((rating) => (
+            <Button onclick={this.onSelect.bind(this, rating)} className="Button hasIcon">
+              <span className="icons">
+                {starIcons(rating).map((icon) => (
+                  <Icon name={icon} noStyleOverride />
+                ))}
+              </span>
+              <span className="text">{app.translator.trans(`flarum-ext-bbcode-5star-rating.forum.modal.stars_${rating}`)}</span>
             </Button>
-          </div>
+          ))}
         </div>
+
+        <Button onclick={this.hide.bind(this)} className="Button">
+          {app.translator.trans('flarum-ext-bbcode-5star-rating.forum.modal.cancel')}
+        </Button>
       </div>
     );
   }
@@ -73,6 +56,6 @@ export default class FiveStarRatingModal extends Modal {
    */
   onSelect(rating) {
     this.hide();
-    app.composer.editor.insertAtCursor('[fivestar rating=' + parseInt(rating.fiveStarRating) + ']\n');
+    app.composer.editor.insertAtCursor('[fivestar rating=' + parseInt(rating) + ']\n');
   }
 }
