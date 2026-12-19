@@ -29,6 +29,13 @@ This extension uses the defined secondary color (`--secondary-color`) of Flarum 
 }
 ```
 
+To use a different highlight color in dark mode only, scope the property to the dark color scheme:
+```css
+[data-theme^=dark] {
+    --bbcode-fivestar-rating-color: #bd93f9 !important;
+}
+```
+
 ## Screenshots
 ### Select your rating
 ![grafik](https://user-images.githubusercontent.com/4437946/147848363-399256fb-c9c5-4515-b815-752ca9713e9a.png)
