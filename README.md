@@ -22,7 +22,7 @@ You can either select your rating via a modal, by clicking on the Star-Icon in t
 | 5 stars | `[fivestar rating=10]` |
 
 ## Customize
-This extension uses the defined secondary color (`@secondary-color`) of Flarum to highlight the rating by default. If you want to change the highlight color you can do so, by adding the following CSS custom property definition to your custom CSS in Flarum.
+This extension uses the defined secondary color (`--secondary-color`) of Flarum to highlight the rating by default. If you want to change the highlight color you can do so, by adding the following CSS custom property definition to your custom CSS in Flarum.
 ```css
 :root {
     --bbcode-fivestar-rating-color: #ff79c6 !important;
