@@ -17,8 +17,14 @@
     flex-direction: column;
     margin-bottom: 1em;
 
-    button.Button span.Button-label {
+    // Flarum 2.x wraps button children in .Button-label > .Button-labelText
+    button.Button .Button-label {
+      width: 100%;
+    }
+
+    button.Button .Button-labelText {
       display: flex;
+      width: 100%;
       justify-content: space-evenly;
       gap: .5rem;
 
